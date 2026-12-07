@@ -3,7 +3,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
+  rel="stylesheet">
 
 <div class="no-print lang-selector">
   <button [class.active]="currentLang === 'zh'" (click)="setLanguage('zh')">中文</button>
@@ -53,11 +55,11 @@
       </div>
       <div class="lang-item">
         <span>{{content.japanese}}</span>
-        <span class="level">N2</span>
+        <span class="level">N1</span>
       </div>
       <div class="lang-item">
         <span>{{content.english}}</span>
-        <span class="level">B1</span>
+        <span class="level">TOEIC 555</span>
       </div>
     </div>
 
@@ -65,13 +67,18 @@
       <h3>{{content.profile}}</h3>
       <p [innerHTML]="content.profile_content"></p>
 
-      <h3>{{content.experience}}</h3>
-      <p><span [innerHTML]="content.exp_title"></span></p>
-      <ul>
-        @for (item of content.exp_list; track $index) {
-        <li [innerHTML]="item"></li>
-        }
-      </ul>
+      <h2>{{ content.experience }}</h2>
+
+      @for (exp of content.experiences; track exp.title) {
+      <div class="exp-item">
+        <h3 [innerHTML]="exp.title"></h3>
+        <ul>
+          @for (item of exp.list; track item) {
+          <li [innerHTML]="item"></li>
+          }
+        </ul>
+      </div>
+      }
 
       <h3>{{content.projects}}</h3>
       <p><span [innerHTML]="content.project_title"></span></p>
